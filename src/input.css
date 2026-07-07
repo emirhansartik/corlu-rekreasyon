@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { font-family: 'Inter', sans-serif; }
+  h1, h2, h3, .font-heading { font-family: 'Playfair Display', serif; }
+}
+
+@layer components {
+  /* Logonun Kurumsal Lacivert Rengi (RGB: 15, 62, 104) ile Erişilebilir Gradient */
+  .hero-overlay { 
+    background: linear-gradient(to right, rgba(15, 62, 104, 0.95), rgba(15, 62, 104, 0.65)); 
+  }
+
+
+}
+
+@layer utilities {
+  /* Logonun Kurumsal Turuncu Rengi */
+  .swiper-pagination-bullet-active { background-color: #f57c00 !important; }
+}
+
+/* ── Dikey (portrait) video kapsayıcı ── */
+/* ── Dikey (portrait) video kapsayıcı ── */
+.video-portrait-wrap {
+    position: relative;
+    width: 480px;
+    /* Genişlik 480px olduysa, yükseklik hesabı da 480px üzerinden yapılmalı */
+    height: calc(380px * 16 / 9);
+    border-radius: 2rem;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,.35);
+    border: 8px solid #f0f7fc;
+    flex-shrink: 0;
+}
+
+.video-portrait-wrap video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.vid-toggle-btn {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 10;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    background: rgba(15, 62, 104, 0.7);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    transition: background 0.2s;
+    backdrop-filter: blur(4px);
+}
+
+.vid-toggle-btn:hover { background: #f57c00; }
+.vid-toggle-btn:focus-visible { outline: 3px solid #fbc02d; outline-offset: 2px; }
+
+.vid-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.375rem 0.75rem;
+    border-radius: 9999px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.2);
+    letter-spacing: 0.04em;
+}
+
+@media (max-width: 480px) {
+    .video-portrait-wrap {
+        width: 220px;
+        height: calc(220px * 16 / 9);
+    }
+  }
